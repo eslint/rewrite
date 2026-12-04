@@ -555,6 +555,48 @@ export function resolve(...pathSegments) {
 }
 
 /**
+ * Returns the relative path between two resolved paths by comparing their
+ * segments case-insensitively.
+ * @param {string} from The resolved path to start from.
+ * @param {string} to The resolved path to get to.
+ * @returns {string} The relative path, or `to` if the paths share no root.
+ */
+function relativeBySegments(from, to) {
+	const fromSegments = from.split("\\");
+	const toSegments = to.split("\\");
+
+	// Drop the empty segment after a trailing separator, as in "C:\\"
+	if (fromSegments.at(-1) === "") {
+		fromSegments.pop();
+	}
+
+	if (toSegments.at(-1) === "") {
+		toSegments.pop();
+	}
+
+	const maxSharedSegments = Math.min(fromSegments.length, toSegments.length);
+	let sharedSegments = 0;
+
+	while (
+		sharedSegments < maxSharedSegments &&
+		fromSegments[sharedSegments].toLowerCase() ===
+			toSegments[sharedSegments].toLowerCase()
+	) {
+		sharedSegments++;
+	}
+
+	// Different roots, such as different drives
+	if (sharedSegments === 0) {
+		return to;
+	}
+
+	return [
+		...Array(fromSegments.length - sharedSegments).fill(".."),
+		...toSegments.slice(sharedSegments),
+	].join("\\");
+}
+
+/**
  * Returns the relative path from `from` to `to`.
  * @param {string} from The path to start from.
  * @param {string} to The path to get to.
@@ -580,6 +622,19 @@ export function relative(from, to) {
 
 	if (fromLower === toLower) {
 		return "";
+	}
+
+	/*
+	 * Lowercasing can change the length of a path ("İ" becomes "i̇", which is
+	 * two code units), so indexes found in the lowercased strings don't line
+	 * up with the original paths. In that case, compare path segments instead.
+	 * See https://github.com/denoland/std/issues/7336
+	 */
+	if (
+		fromOrig.length !== fromLower.length ||
+		toOrig.length !== toLower.length
+	) {
+		return relativeBySegments(fromOrig, toOrig);
 	}
 
 	// Trim any leading backslashes
