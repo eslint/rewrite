@@ -7,8 +7,8 @@
 // Imports
 //------------------------------------------------------------------------------
 
-import * as posixPath from "@jsr/std__path/posix";
-import * as windowsPath from "@jsr/std__path/windows";
+import * as posixPath from "./path/posix.js";
+import * as windowsPath from "./path/windows.js";
 import { Minimatch } from "minimatch";
 import createDebug from "debug";
 
@@ -26,7 +26,17 @@ import { filesAndIgnoresSchema } from "./files-and-ignores-schema.js";
 /** @typedef {import("./types.ts").ExtraConfigType} ExtraConfigType */
 /** @typedef {import("@eslint/object-schema").ObjectDefinition} ObjectDefinition */
 /** @typedef {import("minimatch").MinimatchOptions} MinimatchOptions */
-/** @import * as PathImpl from "@jsr/std__path" */
+/**
+ * Path-handling functions for either posix or Windows paths.
+ * @typedef {Object} PathImpl
+ * @property {string} SEPARATOR The path separator.
+ * @property {(path: string) => string} dirname Returns the directory path of a path.
+ * @property {(path: string) => boolean} isAbsolute Checks whether a path is absolute.
+ * @property {(...paths: string[]) => string} join Joins path segments.
+ * @property {(from: string, to: string) => string} relative Returns the relative path from one path to another.
+ * @property {(...pathSegments: string[]) => string} resolve Resolves path segments into an absolute path.
+ * @property {(path: string) => string} toNamespacedPath Converts a path to a namespaced path on Windows.
+ */
 
 /*
  * This is a bit of a hack to make TypeScript happy with the Rollup-created

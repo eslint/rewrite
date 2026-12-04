@@ -34,9 +34,8 @@
   "scripts": {
     "build:dedupe-types": "node ../../tools/dedupe-types.js dist/cjs/index.cjs dist/esm/index.js",
     "build:cts": "node ../../tools/build-cts.js dist/esm/index.d.ts dist/cjs/index.d.cts",
-    "build:std__path": "rollup -c rollup.std__path-config.js && node fix-std__path-imports",
     "bench": "node benchmarks/config-resolution.bench.js",
-    "build": "rollup -c && npm run build:dedupe-types && tsc -p tsconfig.esm.json && npm run build:cts && npm run build:std__path",
+    "build": "rollup -c && npm run build:dedupe-types && tsc -p tsconfig.esm.json && npm run build:cts",
     "lint:types": "attw --pack",
     "pretest": "npm run build",
     "test": "npm run test:types && npm run test:unit",
@@ -57,7 +56,6 @@
     "minimatch": "^11.0.5"
   },
   "devDependencies": {
-    "@jsr/std__path": "^1.0.4",
     "rollup-plugin-copy": "^3.5.0"
   },
   "engines": {
