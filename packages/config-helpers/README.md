@@ -21,7 +21,7 @@ bun add @eslint/config-helpers
 For Deno:
 
 ```shell
-deno add @eslint/config-helpers
+deno add npm:@eslint/config-helpers
 ```
 
 ## Usage

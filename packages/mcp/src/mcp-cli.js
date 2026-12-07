@@ -9,8 +9,7 @@
  *
  * Because this file is executable, `npm install` changes its permission to
  * include the executable bit. This is a problem because it causes the file to
- * be marked as changed in Git, even though it hasn't. This, in turn, causes
- * JSR to think the directory is dirty and fails the build. To prevent this,
+ * be marked as changed in Git, even though it hasn't. To prevent this,
  * we ran:
  * $ git update-index --chmod=+x packages/mcp/src/mcp-cli.js
  * This manually changes the executable bit in Git so that it doesn't think the file

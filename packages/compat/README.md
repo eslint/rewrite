@@ -23,7 +23,7 @@ bun add @eslint/compat -D
 For Deno:
 
 ```shell
-deno add @eslint/compat
+deno add npm:@eslint/compat
 ```
 
 ## Usage
