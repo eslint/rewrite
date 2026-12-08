@@ -4,13 +4,38 @@
  * Adapted from `@std/path` v1.1.6: https://github.com/denoland/std/tree/main/path
  */
 
-// Copyright 2018-2026 the Deno authors. MIT license.
-// Copyright the Browserify authors. MIT License.
-// Ported from https://github.com/browserify/path-browserify/
-
 //------------------------------------------------------------------------------
 // Constants
 //------------------------------------------------------------------------------
+
+/*!
+ * The path functions in `src/path/` are adapted from `@std/path`
+ * (https://github.com/denoland/std/tree/main/path), which is ported from
+ * path-browserify (https://github.com/browserify/path-browserify).
+ *
+ * MIT License
+ *
+ * Copyright 2018-2026 the Deno authors.
+ * Copyright (c) 2013 James Halliday
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 
 const CHAR_UPPERCASE_A = 65; /* A */
 const CHAR_LOWERCASE_A = 97; /* a */

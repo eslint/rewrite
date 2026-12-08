@@ -9,6 +9,7 @@
 // Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
+// See the license notice in common.js.
 
 //------------------------------------------------------------------------------
 // Imports
@@ -562,17 +563,15 @@ export function resolve(...pathSegments) {
  * @returns {string} The relative path, or `to` if the paths share no root.
  */
 function relativeBySegments(from, to) {
-	const fromSegments = from.split("\\");
-	const toSegments = to.split("\\");
-
-	// Drop the empty segment after a trailing separator, as in "C:\\"
-	if (fromSegments.at(-1) === "") {
-		fromSegments.pop();
-	}
-
-	if (toSegments.at(-1) === "") {
-		toSegments.pop();
-	}
+	/*
+	 * Resolved paths only have empty segments at the start, as in UNC and
+	 * namespaced paths (`\\server\share`, `\\?\C:`), and at the end, as in
+	 * `C:\`. Like the index-based code below, ignore leading separators so
+	 * that the first compared segment is the drive or server, and paths with
+	 * different drives or servers share no segments.
+	 */
+	const fromSegments = from.split("\\").filter(Boolean);
+	const toSegments = to.split("\\").filter(Boolean);
 
 	const maxSharedSegments = Math.min(fromSegments.length, toSegments.length);
 	let sharedSegments = 0;

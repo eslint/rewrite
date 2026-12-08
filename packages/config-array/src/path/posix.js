@@ -9,6 +9,7 @@
 // Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
+// See the license notice in common.js.
 
 //------------------------------------------------------------------------------
 // Imports
