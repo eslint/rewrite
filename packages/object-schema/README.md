@@ -21,7 +21,7 @@ bun add @eslint/object-schema
 For Deno:
 
 ```shell
-deno add @eslint/object-schema
+deno add npm:@eslint/object-schema
 ```
 
 ## Usage

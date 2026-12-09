@@ -21,7 +21,7 @@ bun add @eslint/plugin-kit
 For Deno:
 
 ```shell
-deno add @eslint/plugin-kit
+deno add npm:@eslint/plugin-kit
 ```
 
 ## Usage

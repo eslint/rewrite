@@ -23,7 +23,7 @@ bun add @eslint/config-array
 For Deno:
 
 ```shell
-deno add @eslint/config-array
+deno add npm:@eslint/config-array
 ```
 
 ## Background

@@ -19,7 +19,7 @@ import {
 	createBuildOrder,
 } from "./shared.js";
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 //-----------------------------------------------------------------------------
@@ -143,48 +143,6 @@ function publishPackagesToNpm(packageDirs, dependencies) {
 }
 
 /**
- * Publishes the packages to JSR. If one package fails to publish, the rest
- * will still be published.
- * @param {Array<string>} packageDirs The list of package directories.
- * @returns {Map<string,string>} A map of package directory to whether it was published successfully.
- */
-function publishPackagesToJsr(packageDirs) {
-	console.log(
-		`Publishing packages to JSR in this order: ${packageDirs.join(", ")}`,
-	);
-
-	const results = new Map();
-
-	for (const packageDir of packageDirs) {
-		// Skip if no jsr.json exists
-		if (!existsSync(join(packageDir, "jsr.json"))) {
-			console.log(`Skipping ${packageDir} (no jsr.json found)`);
-			results.set(packageDir, "ok (skipped)");
-			continue;
-		}
-
-		console.log(`Publishing ${packageDir}...`);
-		try {
-			exec(`npx -y jsr@latest publish`, {
-				stdio: "inherit",
-				env: process.env,
-				cwd: packageDir,
-			});
-
-			results.set(packageDir, "ok");
-		} catch (error) {
-			console.error(`Failed to publish ${packageDir} to JSR`);
-			console.log(error.message);
-
-			results.set(packageDir, error.message);
-		}
-	}
-
-	console.log("Done publishing packages to JSR.");
-	return results;
-}
-
-/**
  * Posts the results to social media.
  * @param {Map<string,string>} npmPublishResults The results of the npm publish.
  * @returns {void}
@@ -246,11 +204,10 @@ const npmPublishResults = publishPackagesToNpm(
 	packagesToPublish,
 	mapDependenciesToPaths(dependencies),
 );
-const jsrPublishResults = publishPackagesToJsr(packagesToPublish);
 
 postResultToSocialMedia(npmPublishResults);
 
-process.exitCode = [...npmPublishResults, ...jsrPublishResults].some(
+process.exitCode = [...npmPublishResults].some(
 	([, value]) => !value.startsWith("ok"),
 )
 	? 1
