@@ -1387,8 +1387,15 @@ interface SourceCodeBase<
 
 	/**
 	 * Traversal of AST.
+	 * @deprecated Use `walk` in addition to `traverse` for best compatibility.
 	 */
-	traverse(): Iterable<TraversalStep>;
+	traverse?(): Iterable<TraversalStep>;
+
+	/**
+	 * Traversal of AST using the new walk mechanism.
+	 * @returns An sequence of walk steps for the given syntax element.
+	 */
+	walk?(): WalkSteps<Options["SyntaxElementWithLoc"]>;
 
 	/**
 	 * Applies language options passed in from the ESLint core.
@@ -1471,14 +1478,16 @@ export type SourceCode<
 	},
 > = TextSourceCode<Options> | BinarySourceCode<Options>;
 
+export type VisitPhase = 1 /* enter */ | 2; /* exit */
+
 /**
  * Represents a traversal step visiting the AST.
  */
 export interface VisitTraversalStep {
 	kind: 1;
 	target: unknown;
-	phase: 1 /* enter */ | 2 /* exit */;
-	args: unknown[];
+	phase: VisitPhase;
+	args?: unknown[] | undefined;
 }
 
 /**
@@ -1492,6 +1501,11 @@ export interface CallTraversalStep {
 }
 
 export type TraversalStep = VisitTraversalStep | CallTraversalStep;
+
+export interface WalkSteps<T> {
+	targets: (T | string)[];
+	details: (VisitPhase | unknown[] | undefined)[];
+}
 
 /**
  * The type of disable directive. This determines how ESLint will disable rules.
