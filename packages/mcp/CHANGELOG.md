@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.18](https://github.com/eslint/rewrite/compare/mcp-v0.3.17...mcp-v0.3.18) (2026-12-12)
+
+
+### Bug Fixes
+
+* update dependency eslint to ^10.16.0 ([#555](https://github.com/eslint/rewrite/issues/555)) ([ce17c23](https://github.com/eslint/rewrite/commit/ce17c2361bc7236f788500ae9c0c21f524d8752a))
+* update dependency eslint to ^10.17.0 ([#562](https://github.com/eslint/rewrite/issues/562)) ([b459421](https://github.com/eslint/rewrite/commit/b459421b99cf23d436e817d8919d63ed00a6620f))
+
 ## [0.3.17](https://github.com/eslint/rewrite/compare/mcp-v0.3.16...mcp-v0.3.17) (2026-11-18)
 
 
