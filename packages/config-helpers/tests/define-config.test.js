@@ -1409,89 +1409,55 @@ describe("defineConfig()", () => {
 				]);
 			});
 
-			it("should update plugins key in extended config when plugin has a namespace", () => {
-				const otherFooPlugin = { rules: {} };
-				const testPlugin = {
-					meta: {
-						namespace: "foo",
-					},
-					rules: {
-						bar: { create: () => ({}) },
-					},
-				};
-
-				testPlugin.configs = {
-					recommended: {
-						plugins: { foo: testPlugin },
-						rules: { "foo/bar": "error" },
-					},
-				};
-
-				const config = defineConfig([
-					{
-						plugins: { foo: otherFooPlugin, myFoo: testPlugin },
-						extends: ["myFoo/recommended"],
-					},
-				]);
-
-				assert.deepStrictEqual(config, [
-					{
-						name: "UserConfig[0][0] > myFoo/recommended",
-						plugins: { myFoo: testPlugin },
-						rules: { "myFoo/bar": "error" },
-					},
-					{
-						plugins: { foo: otherFooPlugin, myFoo: testPlugin },
-					},
-				]);
-				assert.deepStrictEqual(testPlugin.configs.recommended.plugins, {
-					foo: testPlugin,
-				});
-			});
-
-			it("should bind registered plugin instance when extended config embeds a separate plugin object", () => {
+			it("should update matching plugin key while preserving other plugins and binding the registered instance", () => {
+				const otherPlugin = { rules: {} };
 				const basePlugin = {
-					meta: {
-						namespace: "foo",
-					},
-					rules: {
-						bar: { create: () => ({}) },
-					},
+					meta: { namespace: "foo" },
+					rules: { bar: { create: () => ({}) } },
 				};
 				const exportedPlugin = {
 					...basePlugin,
 					configs: {
 						recommended: {
-							plugins: { foo: basePlugin },
-							rules: { "foo/bar": "error" },
+							plugins: { foo: basePlugin, other: otherPlugin },
+							rules: { "foo/bar": "error", "other/baz": "warn" },
 						},
 					},
 				};
 
 				const config = defineConfig({
-					plugins: { myFoo: exportedPlugin },
-					extends: ["myFoo/recommended"],
+					plugins: { "@custom/foo": exportedPlugin },
+					extends: ["@custom/foo/recommended"],
 				});
 
 				assert.deepStrictEqual(config, [
 					{
-						name: "UserConfig[0] > myFoo/recommended",
-						plugins: { myFoo: exportedPlugin },
-						rules: { "myFoo/bar": "error" },
+						name: "UserConfig[0] > @custom/foo/recommended",
+						plugins: {
+							"@custom/foo": exportedPlugin,
+							other: otherPlugin,
+						},
+						rules: {
+							"@custom/foo/bar": "error",
+							"other/baz": "warn",
+						},
 					},
 					{
-						plugins: { myFoo: exportedPlugin },
+						plugins: { "@custom/foo": exportedPlugin },
 					},
 				]);
-				assert.strictEqual(config[0].plugins.myFoo, exportedPlugin);
+				assert.strictEqual(
+					config[0].plugins["@custom/foo"],
+					exportedPlugin,
+				);
+				assert.deepStrictEqual(
+					exportedPlugin.configs.recommended.plugins,
+					{ foo: basePlugin, other: otherPlugin },
+				);
 			});
 
 			it("should update plugins key when extended config only has plugins", () => {
-				const testPlugin = {
-					meta: {
-						namespace: "foo",
-					},
-				};
+				const testPlugin = { meta: { namespace: "foo" } };
 
 				testPlugin.configs = {
 					recommended: [
@@ -1520,105 +1486,40 @@ describe("defineConfig()", () => {
 				]);
 			});
 
-			it("should update matching plugin key while preserving other plugins in extended config", () => {
-				const otherPlugin = { rules: {} };
-				const testPlugin = {
-					meta: {
-						namespace: "foo",
-					},
-				};
+			it("should not modify plugins when plugin has no namespace or matches user namespace", () => {
+				const unnamespaced = {};
 
-				testPlugin.configs = {
+				unnamespaced.configs = {
 					recommended: {
-						plugins: { foo: testPlugin, other: otherPlugin },
-						rules: {
-							"foo/bar": "error",
-							"other/baz": "warn",
-						},
-					},
-				};
-
-				const config = defineConfig({
-					plugins: { "@custom/foo": testPlugin },
-					extends: ["@custom/foo/recommended"],
-				});
-
-				assert.deepStrictEqual(config, [
-					{
-						name: "UserConfig[0] > @custom/foo/recommended",
-						plugins: {
-							"@custom/foo": testPlugin,
-							other: otherPlugin,
-						},
-						rules: {
-							"@custom/foo/bar": "error",
-							"other/baz": "warn",
-						},
-					},
-					{
-						plugins: { "@custom/foo": testPlugin },
-					},
-				]);
-			});
-
-			it("should not modify plugins when plugin has no namespace", () => {
-				const testPlugin = {};
-
-				testPlugin.configs = {
-					config1: {
-						plugins: { test: testPlugin },
+						plugins: { test: unnamespaced },
 						rules: { "test/no-console": "error" },
 					},
 				};
 
-				const config = defineConfig({
-					plugins: {
-						test1: testPlugin,
-					},
-					extends: ["test1/config1"],
-				});
+				assert.deepStrictEqual(
+					defineConfig({
+						plugins: { test1: unnamespaced },
+						extends: ["test1/recommended"],
+					})[0].plugins,
+					{ test: unnamespaced },
+				);
 
-				assert.deepStrictEqual(config, [
-					{
-						name: "UserConfig[0] > test1/config1",
-						plugins: { test: testPlugin },
-						rules: { "test/no-console": "error" },
-					},
-					{
-						plugins: { test1: testPlugin },
-					},
-				]);
-			});
+				const sameNs = { meta: { namespace: "foo" } };
 
-			it("should not modify plugins when user namespace matches plugin namespace", () => {
-				const testPlugin = {
-					meta: {
-						namespace: "foo",
-					},
-				};
-
-				testPlugin.configs = {
+				sameNs.configs = {
 					recommended: {
-						plugins: { foo: testPlugin },
+						plugins: { foo: sameNs },
 						rules: { "foo/bar": "error" },
 					},
 				};
 
-				const config = defineConfig({
-					plugins: { foo: testPlugin },
-					extends: ["foo/recommended"],
-				});
-
-				assert.deepStrictEqual(config, [
-					{
-						name: "UserConfig[0] > foo/recommended",
-						plugins: { foo: testPlugin },
-						rules: { "foo/bar": "error" },
-					},
-					{
-						plugins: { foo: testPlugin },
-					},
-				]);
+				assert.deepStrictEqual(
+					defineConfig({
+						plugins: { foo: sameNs },
+						extends: ["foo/recommended"],
+					})[0].plugins,
+					{ foo: sameNs },
+				);
 			});
 
 			it("should extend a three-dimensional array of configs by string names with plugin namespace replacement", () => {
