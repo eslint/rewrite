@@ -204,6 +204,7 @@ class MySourceCode {
 The `TextSourceCodeBase` class is intended to be a base class that has several of the common members found in `SourceCode` objects already implemented. Those members are:
 
 - `lines` - an array of text lines that is created automatically when the constructor is called.
+- `comments` - an array of the comments in the source code. This is `undefined` unless you assign it in your constructor.
 - `getLoc(nodeOrToken)` - gets the location of a node, token, or comment. Works for arguments that have the ESLint-style `loc` property and those that have the Unist-style [`position` property](https://github.com/syntax-tree/unist?tab=readme-ov-file#position). If you're using an AST with a different location format, you'll still need to implement this method yourself.
 - `getLocFromIndex(index)` - Converts a source text index into a `{ line: number, column: number }` pair. (For this method to work, the root node should always cover the entire source code text, and the `getLoc()` method needs to be implemented correctly.)
 - `getIndexFromLoc(loc)` - Converts a `{ line: number, column: number }` pair into a source text index. (For this method to work, the root node should always cover the entire source code text, and the `getLoc()` method needs to be implemented correctly.)
