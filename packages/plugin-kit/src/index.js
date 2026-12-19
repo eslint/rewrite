@@ -10,3 +10,4 @@ export {
 	TextSourceCodeBase,
 	Directive,
 } from "./source-code.js";
+export { StepsBuilder } from "./steps-builder.js";
