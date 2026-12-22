@@ -288,6 +288,12 @@ export class TextSourceCodeBase {
 	text;
 
 	/**
+	 * The comments in the source code.
+	 * @type {Array<Options['SyntaxElementWithLoc']>|undefined}
+	 */
+	comments;
+
+	/**
 	 * Creates a new instance.
 	 * @param {Object} options The options for the instance.
 	 * @param {string} options.text The source code text.

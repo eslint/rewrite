@@ -87,6 +87,7 @@ const sourceCode = new TestTextSourceCode({
 });
 sourceCode.ast satisfies { foo: string; bar: number };
 sourceCode.text satisfies string;
+sourceCode.comments satisfies object[] | undefined;
 sourceCode.lines satisfies string[];
 sourceCode.getAncestors({}) satisfies object[];
 sourceCode.getLoc({}) satisfies SourceLocation;
@@ -141,6 +142,9 @@ sourceCodeWithOptions.ast satisfies {
 	type: string;
 } satisfies CustomOptions["RootNode"];
 sourceCodeWithOptions.text satisfies string;
+sourceCodeWithOptions.comments satisfies
+	{ value: string }[] | undefined satisfies
+	CustomOptions["SyntaxElementWithLoc"][] | undefined;
 sourceCodeWithOptions.lines satisfies string[];
 sourceCodeWithOptions.getAncestors({ value: "" }) satisfies {
 	value: string;
@@ -172,6 +176,42 @@ sourceCodeWithOptions.getParent({});
 sourceCodeWithOptions.getRange({});
 // @ts-expect-error Wrong type should be caught
 sourceCodeWithOptions.getText({}, 0, 1);
+// @ts-expect-error `comments` can be undefined
+sourceCodeWithOptions.comments satisfies { value: string }[];
+// @ts-expect-error Wrong type should be caught
+sourceCodeWithOptions.comments = [{}];
+
+// TextSourceCodeBase (with comments)
+class TestTextSourceCodeWithComments extends TextSourceCodeBase<CustomOptions> {
+	declare comments: CustomOptions["SyntaxElementWithLoc"][];
+
+	constructor({
+		text,
+		ast,
+		comments,
+	}: {
+		text: string;
+		ast: CustomOptions["RootNode"];
+		comments: CustomOptions["SyntaxElementWithLoc"][];
+	}) {
+		super({ text, ast });
+		this.comments = comments;
+	}
+}
+
+const sourceCodeWithComments = new TestTextSourceCodeWithComments({
+	text: "text",
+	ast: { type: "customRootNode" },
+	comments: [{ value: "comment" }],
+});
+sourceCodeWithComments.comments satisfies {
+	value: string;
+}[] satisfies CustomOptions["SyntaxElementWithLoc"][];
+
+class TestTextSourceCodeWithWrongComments extends TextSourceCodeBase<CustomOptions> {
+	// @ts-expect-error Wrong type should be caught
+	declare comments: string[];
+}
 
 // VisitNodeStep
 class TestVisitNodeStep extends VisitNodeStep {

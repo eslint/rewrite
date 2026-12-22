@@ -2115,5 +2115,35 @@ describe("source-code", () => {
 				);
 			});
 		});
+
+		describe("comments", () => {
+			it("should exist and be `undefined` by default", () => {
+				const ast = {};
+				const text = "foo";
+				const sourceCode = new TextSourceCodeBase({ ast, text });
+
+				assert.ok("comments" in sourceCode);
+				assert.strictEqual(sourceCode.comments, undefined);
+			});
+
+			it("should return the comments populated by a subclass", () => {
+				/**
+				 * Test helper subclass that populates `comments`.
+				 */
+				class TextSourceCode extends TextSourceCodeBase {
+					constructor({ ast, text, comments }) {
+						super({ ast, text });
+						this.comments = comments;
+					}
+				}
+
+				const ast = {};
+				const text = "/* foo */ bar";
+				const comments = [{ range: [0, 9] }];
+				const sourceCode = new TextSourceCode({ ast, text, comments });
+
+				assert.strictEqual(sourceCode.comments, comments);
+			});
+		});
 	});
 });
