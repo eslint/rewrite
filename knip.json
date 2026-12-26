@@ -8,7 +8,7 @@
       "project": ["src/**/*.{cts,js,ts}", "tests/*.{cts,js,ts}"]
     },
     "packages/config-array": {
-      "entry": ["tests/**/*.{cts,js,ts}", "rollup.std__path-config.js"],
+      "entry": ["tests/**/*.{cts,js,ts}"],
       "project": ["src/**/*.{cts,js,ts}", "tests/**/*.{cts,js,ts}"]
     },
     "packages/config-helpers": {
