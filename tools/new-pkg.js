@@ -223,13 +223,6 @@ const config = JSON.parse(configContent);
 
 config.packages[`packages/${values.name}`] = {
 	"release-type": "node",
-	"extra-files": [
-		{
-			type: "json",
-			path: "jsr.json",
-			jsonpath: "$.version",
-		},
-	],
 };
 
 // sort the config.packages keys

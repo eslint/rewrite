@@ -7,43 +7,17 @@
   "pull-request-footer": "This PR was generated with [Release Please](https://github.com/googleapis/release-please). See [documentation](https://github.com/googleapis/release-please#release-please).\n\n<!-- @coderabbitai ignore -->",
   "packages": {
     "packages/compat": {
-      "release-type": "node",
-      "extra-files": [
-        {
-          "type": "json",
-          "path": "jsr.json",
-          "jsonpath": "$.version"
-        }
-      ]
+      "release-type": "node"
     },
     "packages/config-array": {
-      "release-type": "node",
-      "extra-files": [
-        {
-          "type": "json",
-          "path": "jsr.json",
-          "jsonpath": "$.version"
-        }
-      ]
+      "release-type": "node"
     },
     "packages/config-helpers": {
-      "release-type": "node",
-      "extra-files": [
-        {
-          "type": "json",
-          "path": "jsr.json",
-          "jsonpath": "$.version"
-        }
-      ]
+      "release-type": "node"
     },
     "packages/core": {
       "release-type": "node",
       "extra-files": [
-        {
-          "type": "json",
-          "path": "jsr.json",
-          "jsonpath": "$.version"
-        },
         {
           "type": "json",
           "path": "/templates/package/package.json",
@@ -59,24 +33,10 @@
       "release-type": "node"
     },
     "packages/object-schema": {
-      "release-type": "node",
-      "extra-files": [
-        {
-          "type": "json",
-          "path": "jsr.json",
-          "jsonpath": "$.version"
-        }
-      ]
+      "release-type": "node"
     },
     "packages/plugin-kit": {
-      "release-type": "node",
-      "extra-files": [
-        {
-          "type": "json",
-          "path": "jsr.json",
-          "jsonpath": "$.version"
-        }
-      ]
+      "release-type": "node"
     }
   }
 }

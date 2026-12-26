@@ -99,7 +99,7 @@ jobs:
             - name: Check dist types compile (TypeScript 5.x)
               run: npm run test:types:5.x
 
-            - name: Check dist types compile (TypeScript 7 preview)
+            - name: Check dist types compile (TypeScript 7.x)
               run: npm run test:types:7.x
 
     are-the-types-wrong:
@@ -118,22 +118,6 @@ jobs:
 
             - name: Check validity of type definitions
               run: npm run lint:types
-
-    jsr_test:
-        name: Verify JSR Publish
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v7
-
-            - uses: actions/setup-node@v7
-              with:
-                  node-version: "lts/*"
-
-            - name: Install Packages
-              run: npm install
-
-            - name: Run --dry-run
-              run: npm run test:jsr
 
     pnpm_test:
         name: Test pnpm Type Support

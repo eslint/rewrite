@@ -21,7 +21,7 @@ bun add @eslint/<%= name %>
 For Deno:
 
 ```shell
-deno add @eslint/<%= name %>
+deno add npm:@eslint/<%= name %>
 ```
 
 ## Usage

@@ -69,15 +69,6 @@ jobs:
             - name: Publish to npm
               run: npm publish -w packages/${{ inputs.package }} --provenance
 
-            - name: Publish to JSR
-              run: |
-                  if [ -f "jsr.json" ]; then
-                    npx -y jsr@latest publish
-                  else
-                    echo "No jsr.json file found, skipping JSR publish."
-                  fi
-              working-directory: packages/${{ inputs.package }}
-
             - name: Post Release Announcement
               run: npx @humanwhocodes/crosspost -b -m "eslint/${{ inputs.package }} v${{ steps.get-version.outputs.version }} has been released!\n\nhttps://github.com/eslint/rewrite/releases/tag/${{ steps.get-latest-release.outputs.latest_tag }}"
               env:
