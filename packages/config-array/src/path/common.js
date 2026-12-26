@@ -4,10 +4,6 @@
  * Adapted from `@std/path` v1.1.6: https://github.com/denoland/std/tree/main/path
  */
 
-//------------------------------------------------------------------------------
-// Constants
-//------------------------------------------------------------------------------
-
 /*!
  * The path functions in `src/path/` are adapted from `@std/path`
  * (https://github.com/denoland/std/tree/main/path), which is ported from
@@ -36,6 +32,10 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
+
+//------------------------------------------------------------------------------
+// Constants
+//------------------------------------------------------------------------------
 
 const CHAR_UPPERCASE_A = 65; /* A */
 const CHAR_LOWERCASE_A = 97; /* a */
