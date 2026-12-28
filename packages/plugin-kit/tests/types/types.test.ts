@@ -180,11 +180,18 @@ class TestVisitNodeStep extends VisitNodeStep {
 	}
 }
 const step1 = new TestVisitNodeStep({ target: { foo: "bar" }, phase: 2 });
-step1.args satisfies unknown[];
+step1.args satisfies unknown[] | undefined;
 step1.kind satisfies 1;
 step1.phase satisfies 1 | 2;
 step1.target satisfies object;
 step1.type satisfies "visit";
+
+// VisitNodeStep (without args)
+const stepWithoutArgs = new VisitNodeStep({
+	target: { foo: "bar" },
+	phase: 1,
+});
+stepWithoutArgs.args satisfies unknown[] | undefined;
 
 // CustomRuleDefinitionType
 interface TestNode {
