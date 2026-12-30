@@ -47,3 +47,25 @@ defineConfig({
 		"example/esm": "invalid",
 	},
 });
+
+({
+	rules: {
+		// @ts-expect-error -- CommonJS augmentation must apply to core types.
+		"example/cjs": ["error", "invalid"],
+	},
+	settings: {
+		// @ts-expect-error -- CommonJS augmentation must apply to core types.
+		"example/cjs": "invalid",
+	},
+}) satisfies ConfigObject;
+
+({
+	rules: {
+		// @ts-expect-error -- CommonJS augmentation must apply to ESLint types.
+		"example/cjs": ["error", "invalid"],
+	},
+	settings: {
+		// @ts-expect-error -- CommonJS augmentation must apply to ESLint types.
+		"example/cjs": "invalid",
+	},
+}) satisfies Linter.Config;
