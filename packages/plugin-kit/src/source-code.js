@@ -9,9 +9,11 @@
 // Type Definitions
 //-----------------------------------------------------------------------------
 
+/** @import { WalkSteps } from "@eslint/core" */
 /** @typedef {import("@eslint/core").VisitTraversalStep} VisitTraversalStep */
 /** @typedef {import("@eslint/core").CallTraversalStep} CallTraversalStep */
 /** @typedef {import("@eslint/core").TraversalStep} TraversalStep */
+/** @typedef {import("@eslint/core").VisitPhase} VisitPhase */
 /** @typedef {import("@eslint/core").SourceLocation} SourceLocation */
 /** @typedef {import("@eslint/core").SourceLocationWithOffset} SourceLocationWithOffset */
 /** @typedef {import("@eslint/core").SourceRange} SourceRange */
@@ -132,13 +134,13 @@ export class VisitNodeStep {
 
 	/**
 	 * The phase of the step.
-	 * @type {1|2}
+	 * @type {VisitPhase}
 	 */
 	phase;
 
 	/**
 	 * The arguments of the step.
-	 * @type {Array<any>}
+	 * @type {Array<any>|undefined}
 	 */
 	args;
 
@@ -147,7 +149,7 @@ export class VisitNodeStep {
 	 * @param {Object} options The options for the step.
 	 * @param {object} options.target The target of the step.
 	 * @param {1|2} options.phase The phase of the step.
-	 * @param {Array<any>} options.args The arguments of the step.
+	 * @param {Array<any>} [options.args] The arguments of the step.
 	 */
 	constructor({ target, phase, args }) {
 		this.target = target;
