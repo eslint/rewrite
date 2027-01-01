@@ -31,11 +31,11 @@
     "yorkie": true
   },
   "lint-staged": {
-    "*.{js,ts}": [
+    "*.{cts,js,ts}": [
       "eslint --fix",
       "prettier --write"
     ],
-    "!(*.{js,ts})": "prettier --write --ignore-unknown"
+    "!(*.{cts,js,ts})": "prettier --write --ignore-unknown"
   },
   "engines": {
     "node": "^22.13.0 || >=24"
