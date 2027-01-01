@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.8](https://github.com/eslint/rewrite/compare/config-array-v0.23.7...config-array-v0.23.8) (2027-01-01)
+
+
+### Bug Fixes
+
+* handle Windows paths that change length when lowercased ([#559](https://github.com/eslint/rewrite/issues/559)) ([29991f9](https://github.com/eslint/rewrite/commit/29991f9967360707d9179eb55c215c2a2d63d77b))
+
 ## [0.23.7](https://github.com/eslint/rewrite/compare/config-array-v0.23.6...config-array-v0.23.7) (2026-11-27)
 
 
