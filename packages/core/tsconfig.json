@@ -1,8 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
-  "files": ["src/types.ts"],
+  "files": ["src/types.cts"],
   "compilerOptions": {
     "rootDir": "./src",
-    "outDir": "dist/esm"
+    "outDir": "dist/cjs"
   }
 }

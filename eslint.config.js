@@ -56,8 +56,8 @@ export default defineConfig([
 	},
 	{
 		name: "rewrite/ts",
-		files: ["**/*.ts"],
-		ignores: ["**/tests/**/*.ts"],
+		files: ["**/*.{cts,ts}"],
+		ignores: ["**/tests/**/*.{cts,ts}"],
 		extends: [tseslint.configs.strict, tseslint.configs.stylistic],
 		rules: {
 			"no-use-before-define": "off",
