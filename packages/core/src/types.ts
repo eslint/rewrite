@@ -1443,6 +1443,11 @@ export interface TextSourceCode<
 	 * The body of the file that you'd like rule developers to access.
 	 */
 	text: string;
+
+	/**
+	 * The comments in the source code, if the language provides them.
+	 */
+	comments?: Options["SyntaxElementWithLoc"][] | undefined;
 }
 
 /**

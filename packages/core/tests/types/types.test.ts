@@ -152,6 +152,40 @@ class TestSourceCode implements TextSourceCode<{
 	/* eslint-enable class-methods-use-this -- not all methods need `this` */
 }
 
+interface TestComment {
+	start: number;
+	length: number;
+}
+
+type TestTextSourceCode = TextSourceCode<{
+	LangOptions: TestLanguageOptions;
+	RootNode: TestRootNode;
+	SyntaxElementWithLoc: TestComment;
+	ConfigNode: unknown;
+}>;
+
+declare const testTextSourceCode: TestTextSourceCode;
+testTextSourceCode.comments satisfies TestComment[] | undefined;
+
+class TestSourceCodeWithLazyComments
+	extends TestSourceCode
+	implements TestTextSourceCode
+{
+	#comments?: TestComment[];
+
+	get comments(): TestComment[] {
+		return (this.#comments ??= []);
+	}
+}
+
+class TestSourceCodeWithWrongComments
+	extends TestSourceCode
+	implements TestTextSourceCode
+{
+	// @ts-expect-error -- `comments` must be an array of syntax elements.
+	comments = ["foo"];
+}
+
 //-----------------------------------------------------------------------------
 // Tests for language-related types
 //-----------------------------------------------------------------------------
