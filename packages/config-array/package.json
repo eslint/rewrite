@@ -1,6 +1,6 @@
 {
   "name": "@eslint/config-array",
-  "version": "0.23.7",
+  "version": "0.23.8",
   "description": "General purpose glob-based configuration matching.",
   "author": "Nicholas C. Zakas",
   "type": "module",
